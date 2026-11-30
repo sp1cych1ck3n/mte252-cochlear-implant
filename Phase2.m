@@ -64,6 +64,7 @@ title('Phase 2: Task 9, Highest Frequency Channel');
 xlabel('Sample Number');
 ylabel('Amplitude');
 
+save('Phase2Data.mat');
 
 function [mono, SR] = load_audio(filePath)
 [audioData, SR] = audioread(filePath);

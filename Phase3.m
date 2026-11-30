@@ -1,6 +1,12 @@
+% Run Phase2.m first: it saves Phase2Data.mat, which this script loads.
+clear;
+clc;
+
+scriptDir = fileparts(mfilename('fullpath'));
+
 % --------------- TASK 10 ----------------- %
-% [N, rectifiedSignal] = getParameters();
-load('Phase2Data.mat');
+% load only what we need so Phase 2's other variables (e.g. scriptDir) are not overwritten
+load(fullfile(scriptDir, 'Phase2Data.mat'), 'N', 'edges', 'fs', 'envelopeSignal');
 
 % compute the central frequency of each channel
 centralFreq = zeros(1, N);
@@ -10,24 +16,27 @@ for n = 1:N
     centralFreq(n) = sqrt(lowCutOff .* highCutOff);
 end
 
-% create array of cosine functions for each channel
-cosFuncs = zeros(1, N);
-
 % we don't care about the number of columns so we add not (~) operator
-[numRows, ~] = size(rectifiedSignal);
+[numRows, ~] = size(envelopeSignal);
 
-% populate cosine functions array with central freq of bandpass filters
+% time vector with the same length as the envelope signals
+t = (0:numRows-1)' / fs;
+
+% create a cosine signal for each channel, oscillating at the central freq of its bandpass filter
+cosFuncs = zeros(numRows, N);
 for m = 1:N
-    cosFuncs(m) = cos(numRows*2*pi*centralFreq(n));
+    cosFuncs(:, m) = cos(2*pi*centralFreq(m)*t);
 end
 
 % --------------- TASK 11 ----------------- %
-% amplitude modulate the signal using rectified signal of the channel
+% amplitude modulate the cosine of each channel using the envelope of that channel (Task 8)
+ampModulated = zeros(numRows, N);
 for k = 1:N
-    ampModulated(:, k) = ammod(rectifiedSignal(:, k), centralFreq(k), 16000);
+    ampModulated(:, k) = envelopeSignal(:, k) .* cosFuncs(:, k);
 end
 
-% initialized output signal to first row of ampModulated
+% --------------- TASK 12 ----------------- %
+% initialized output signal to first column of ampModulated
 outputSig = ampModulated(:, 1);
 
 % summing all the output signals in ampModulated
@@ -38,6 +47,9 @@ end
 % normalize the signal by the maximum of its absolute value
 outputSig = outputSig/max(abs(outputSig));
 
-% write sound to a new file
-audiowrite('output_signal.wav', outputSig, 16000);
+% --------------- TASK 13 ----------------- %
+% play the output sound
+sound(outputSig, fs);
 
+% write sound to a new file
+audiowrite(fullfile(scriptDir, 'output_signal.wav'), outputSig, fs);
