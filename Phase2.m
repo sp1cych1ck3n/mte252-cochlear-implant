@@ -4,11 +4,11 @@ clc;
 scriptDir = fileparts(mfilename('fullpath'));
 % SR = sampling rate
 
-[mono, SR] = load_audio('/Users/diya/Documents/MATLAB/cochlear/audio files/baby_crying.mp3');
+[mono, SR] = load_audio(fullfile(scriptDir, 'MTE252_Task2', 'baby_crying.mp3'));
 
 % Task 4: make N a parameter
 fs = SR;
-N = 10;
+N = 20;
 
 % Task 4: build the edges (logarithmic spacing), define the channel bandwidths
 % top edge is kept just under fs/2 = 8000 Hz because butter needs edges below the Nyquist frequency

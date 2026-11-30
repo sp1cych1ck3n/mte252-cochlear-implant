@@ -1,10 +1,10 @@
 % Runs the full processor (Tasks 4-13) on every audio file in MTE252_Task2.
-% Self-contained: needs no other .m files. Outputs go to Output_Files.
+% Self-contained: needs no other .m files. Output files go to Output_Files
 clear;
 clc;
 
 scriptDir = fileparts(mfilename('fullpath'));
-N = 10;               % number of channels
+N = 20;               % number of channels
 playSound = true;     % set to false to skip playback
 
 inputFiles = [dir(fullfile(scriptDir, 'MTE252_Task2', '*.mp3')); ...
@@ -78,5 +78,3 @@ for f = 1:length(inputFiles)
         pause(length(outputSig) / fs);
     end
 end
-
-fprintf('Done. Output files are in %s\n', outFolder);
