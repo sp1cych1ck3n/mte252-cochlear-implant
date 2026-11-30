@@ -4,7 +4,7 @@ clear;
 clc;
 
 scriptDir = fileparts(mfilename('fullpath'));
-N = 20;               % number of channels
+N = 10;               % number of channels
 playSound = true;     % set to false to skip playback
 
 inputFiles = [dir(fullfile(scriptDir, 'MTE252_Task2', '*.mp3')); ...

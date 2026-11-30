@@ -8,10 +8,10 @@ scriptDir = fileparts(mfilename('fullpath'));
 
 % Task 4: make N a parameter
 fs = SR;
-N = 20;
+N = 10;
 
 % Task 4: build the edges (logarithmic spacing), define the channel bandwidths
-% top edge is kept just under fs/2 = 8000 Hz because butter needs edges below the Nyquist frequency
+% top edge is kept just u;nder fs/2 = 8000 Hz because butter needs edges below the Nyquist frequency
 edges = logspace(log10(100), log10(7900), N + 1);
 
 % Task 5: filter each signal through every channel
